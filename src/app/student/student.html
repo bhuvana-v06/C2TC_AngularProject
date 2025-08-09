@@ -1,0 +1,28 @@
+<div class="container">
+    <h1>Student Info Dashboard</h1>
+
+    <!--Two-way Data binding-->
+    <input type="text" [(ngModel)]="student.name" placeholder="enter your name" />
+
+    <!--Event-Binding-->
+    <button (click)="toggleActive()">Click</button>
+    <!--Interpolation-->
+    <p>Name: {{student.name|uppercase }}</p>
+    <p>Course: {{student.course }}</p>
+    <p>Joining Date: {{student.joiningDate| date:'longDate' }}</p>
+    <p>Fees: {{student.fees|currency:'INR' }}</p>
+
+    <!--Attribute directive-->
+    <p [style.color]="student.isActive ? 'green' :'red'">
+        Status: {{student.isActive ? 'Active':'Inactive'}}
+    </p>
+
+    <!--*ngIf example-->
+    <div *ngIf="student.isActive">
+        <p>This student is currently active.</p>
+    </div>
+</div>
+<div *ngIf="!student.isActive">
+    <p>This student is currently inactive.</p>
+</div>
+
